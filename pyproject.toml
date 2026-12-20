@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-flight-recorder"
+version = "0.1.0"
+description = "Record every model, tool, state and clock answer an AI agent receives into a hash-chained trace, replay the run deterministically, change one dependency counterfactually, and pinpoint the first step where two runs diverge."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Bala Sai Kunapareddi" }]
+keywords = ["ai-agents", "replay", "deterministic", "debugging", "observability", "counterfactual"]
+
+[project.optional-dependencies]
+dev = ["pytest", "matplotlib", "pillow"]
+
+[project.scripts]
+agent-flight-recorder = "agent_flight_recorder.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

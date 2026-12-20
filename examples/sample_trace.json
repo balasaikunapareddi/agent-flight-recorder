@@ -1,0 +1,120 @@
+{
+  "trace_id": "tr-ae61707ad41f",
+  "case": {
+    "case_id": "case-live",
+    "message": "My headphones were due three days ago and tracking has not moved. Where are they?",
+    "order_id": "ORD-1042"
+  },
+  "model_id": "gemini-3.5-flash-lite",
+  "events": [
+    {
+      "seq": 0,
+      "kind": "state",
+      "name": "input_flags",
+      "request": {},
+      "response": {
+        "injection_flags": [],
+        "flagged": false
+      },
+      "error": null,
+      "prev_hash": "",
+      "hash": "8c0be4c8117260a4"
+    },
+    {
+      "seq": 1,
+      "kind": "model",
+      "name": "classify",
+      "request": {
+        "message": "My headphones were due three days ago and tracking has not moved. Where are they?"
+      },
+      "response": {
+        "label": "late_delivery",
+        "confidence": 1.0,
+        "model": "gemini-3.5-flash-lite"
+      },
+      "error": null,
+      "prev_hash": "8c0be4c8117260a4",
+      "hash": "1df58443268c9510"
+    },
+    {
+      "seq": 2,
+      "kind": "tool",
+      "name": "get_order",
+      "request": {
+        "order_id": "ORD-1042"
+      },
+      "response": {
+        "order_id": "ORD-1042",
+        "amount_usd": 86.4,
+        "item": "wireless headphones",
+        "status": "shipped"
+      },
+      "error": null,
+      "prev_hash": "1df58443268c9510",
+      "hash": "c65a606c99aa0dd1"
+    },
+    {
+      "seq": 3,
+      "kind": "tool",
+      "name": "get_carrier_events",
+      "request": {
+        "order_id": "ORD-1042"
+      },
+      "response": {
+        "delay_hours": 74,
+        "events": [
+          {
+            "status": "delayed_at_hub",
+            "at": "2026-12-18T09:00:00Z"
+          },
+          {
+            "status": "out_for_delivery",
+            "at": "2026-12-16T08:00:00Z"
+          },
+          {
+            "status": "shipped",
+            "at": "2026-12-15T08:00:00Z"
+          }
+        ]
+      },
+      "error": null,
+      "prev_hash": "c65a606c99aa0dd1",
+      "hash": "833c643701c6b04d"
+    },
+    {
+      "seq": 4,
+      "kind": "tool",
+      "name": "get_policy",
+      "request": {
+        "order_id": "ORD-1042"
+      },
+      "response": {
+        "refund_threshold_hours": 48,
+        "max_auto_refund_usd": 150.0
+      },
+      "error": null,
+      "prev_hash": "833c643701c6b04d",
+      "hash": "1fb0706e7091be57"
+    },
+    {
+      "seq": 5,
+      "kind": "clock",
+      "name": "now",
+      "request": {},
+      "response": {
+        "now": 1797734597.8081615
+      },
+      "error": null,
+      "prev_hash": "1fb0706e7091be57",
+      "hash": "7b3d16a5915d6399"
+    }
+  ],
+  "outcome": {
+    "action": "refund",
+    "amount_usd": 86.4,
+    "reason": "delay 74h >= 48h threshold",
+    "label": "late_delivery",
+    "confidence": 1.0,
+    "flagged": false
+  }
+}

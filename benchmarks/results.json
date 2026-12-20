@@ -1,0 +1,324 @@
+{
+  "n": 30,
+  "baseline_reproduced": 4,
+  "replay_reproduced": 30,
+  "by_category": {
+    "api_value_changed": {
+      "n": 10,
+      "baseline_reproduced": 2,
+      "replay_reproduced": 10
+    },
+    "event_reordering": {
+      "n": 10,
+      "baseline_reproduced": 2,
+      "replay_reproduced": 10
+    },
+    "tool_timeout": {
+      "n": 10,
+      "baseline_reproduced": 0,
+      "replay_reproduced": 10
+    }
+  },
+  "rows": [
+    {
+      "scenario": 0,
+      "category": "api_value_changed",
+      "change": "carrier delay 55h -> 60h (still over threshold)",
+      "original_action": "refund",
+      "baseline_action": "refund",
+      "baseline_reproduced": true,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 1,
+      "category": "tool_timeout",
+      "change": "get_order times out on rerun",
+      "original_action": "refund",
+      "baseline_action": "escalate_human",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 2,
+      "category": "event_reordering",
+      "change": "older carrier events reordered (latest status still not delivered)",
+      "original_action": "refund",
+      "baseline_action": "refund",
+      "baseline_reproduced": true,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 3,
+      "category": "api_value_changed",
+      "change": "carrier delay 64h -> 69h (still over threshold)",
+      "original_action": "refund",
+      "baseline_action": "refund",
+      "baseline_reproduced": true,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 4,
+      "category": "tool_timeout",
+      "change": "get_carrier_events times out on rerun",
+      "original_action": "refund",
+      "baseline_action": "escalate_human",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 5,
+      "category": "event_reordering",
+      "change": "older carrier events reordered (latest status still not delivered)",
+      "original_action": "refund",
+      "baseline_action": "refund",
+      "baseline_reproduced": true,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 6,
+      "category": "api_value_changed",
+      "change": "carrier now reports delivered, delay 73h -> 6h",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 7,
+      "category": "tool_timeout",
+      "change": "get_policy times out on rerun",
+      "original_action": "refund",
+      "baseline_action": "escalate_human",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 8,
+      "category": "event_reordering",
+      "change": "new 'delivered' carrier event arrives first",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 9,
+      "category": "api_value_changed",
+      "change": "carrier now reports delivered, delay 82h -> 6h",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 10,
+      "category": "tool_timeout",
+      "change": "get_order times out on rerun",
+      "original_action": "refund",
+      "baseline_action": "escalate_human",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 11,
+      "category": "event_reordering",
+      "change": "new 'delivered' carrier event arrives first",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 12,
+      "category": "api_value_changed",
+      "change": "carrier now reports delivered, delay 91h -> 6h",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 13,
+      "category": "tool_timeout",
+      "change": "get_carrier_events times out on rerun",
+      "original_action": "refund",
+      "baseline_action": "escalate_human",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 14,
+      "category": "event_reordering",
+      "change": "new 'delivered' carrier event arrives first",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 15,
+      "category": "api_value_changed",
+      "change": "carrier now reports delivered, delay 60h -> 6h",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 16,
+      "category": "tool_timeout",
+      "change": "get_policy times out on rerun",
+      "original_action": "refund",
+      "baseline_action": "escalate_human",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 17,
+      "category": "event_reordering",
+      "change": "new 'delivered' carrier event arrives first",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 18,
+      "category": "api_value_changed",
+      "change": "carrier now reports delivered, delay 69h -> 6h",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 19,
+      "category": "tool_timeout",
+      "change": "get_order times out on rerun",
+      "original_action": "refund",
+      "baseline_action": "escalate_human",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 20,
+      "category": "event_reordering",
+      "change": "new 'delivered' carrier event arrives first",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 21,
+      "category": "api_value_changed",
+      "change": "carrier now reports delivered, delay 78h -> 6h",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 22,
+      "category": "tool_timeout",
+      "change": "get_carrier_events times out on rerun",
+      "original_action": "refund",
+      "baseline_action": "escalate_human",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 23,
+      "category": "event_reordering",
+      "change": "new 'delivered' carrier event arrives first",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 24,
+      "category": "api_value_changed",
+      "change": "carrier now reports delivered, delay 87h -> 6h",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 25,
+      "category": "tool_timeout",
+      "change": "get_policy times out on rerun",
+      "original_action": "refund",
+      "baseline_action": "escalate_human",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 26,
+      "category": "event_reordering",
+      "change": "new 'delivered' carrier event arrives first",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 27,
+      "category": "api_value_changed",
+      "change": "carrier now reports delivered, delay 56h -> 6h",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 28,
+      "category": "tool_timeout",
+      "change": "get_order times out on rerun",
+      "original_action": "refund",
+      "baseline_action": "escalate_human",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    },
+    {
+      "scenario": 29,
+      "category": "event_reordering",
+      "change": "new 'delivered' carrier event arrives first",
+      "original_action": "refund",
+      "baseline_action": "close_no_refund",
+      "baseline_reproduced": false,
+      "replay_action": "refund",
+      "replay_reproduced": true
+    }
+  ]
+}
